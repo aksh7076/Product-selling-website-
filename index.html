@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goli Hair Trading Platform</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- External CSS Link -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-scissors"></i>
+            <span>GoliHair Trading</span>
+        </div>
+        <button class="admin-toggle-btn" onclick="toggleAdminPanel()">
+            <i class="fa-solid fa-user-shield"></i>
+            <span id="adminBtnText">Admin Mode</span>
+        </button>
+    </header>
+
+    <div class="container">
+
+        <!-- USER SECTION -->
+        <div id="userSection">
+            <div class="hero-banner">
+                <h1>Goli Hair Bechein, Sahi Daam Payein!</h1>
+                <p>Apne baal upload karein, expected price update karein aur chat ke zariye deal karein.</p>
+                <div class="price-badge"><i class="fa-solid fa-shield-halved"></i> Warora, Chandrapur Hub</div>
+            </div>
+
+            <!-- Sell Form Card -->
+            <div class="card">
+                <div class="section-title">
+                    <i class="fa-solid fa-circle-plus"></i> Hair Add Karein (Sell Request)
+                </div>
+                <form id="hairSellForm" onsubmit="handleSellSubmit(event)">
+                    <div class="form-group">
+                        <label>Aapka Naam</label>
+                        <input type="text" id="custName" class="form-control" placeholder="Naam bharein" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="tel" id="custPhone" class="form-control" placeholder="10-digit number" required pattern="[0-9]{10}">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Length (Inches)</label>
+                            <input type="number" id="hairLength" class="form-control" placeholder="Ex: 18" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Weight (Grams)</label>
+                            <input type="number" id="hairWeight" class="form-control" placeholder="Ex: 250" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Expected Price (₹)</label>
+                            <input type="number" id="hairPrice" class="form-control" placeholder="Aapka daam" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Customer Courier (₹)</label>
+                            <input type="number" id="custCourierInput" class="form-control" placeholder="Courier kharch" value="0">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Hair Photo Upload</label>
+                        <div class="file-upload-box">
+                            <i class="fa-solid fa-cloud-arrow-up" style="font-size:1.8rem; color:var(--emerald-green);"></i>
+                            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">Photo select karne ke liye tap karein</p>
+                            <input type="file" id="hairPhoto" accept="image/*" onchange="previewImage(event)">
+                            <img id="imagePreview" class="img-preview" alt="Preview">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <i class="fa-solid fa-paper-plane"></i> Request Send Karein
+                    </button>
+                </form>
+            </div>
+
+            <!-- User Listings -->
+            <div class="card">
+                <div class="section-title">
+                    <i class="fa-solid fa-list-check"></i> Aapki Listings & Price Updates
+                </div>
+                <div id="userListingsContainer"></div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="card">
+                <div class="section-title"><i class="fa-solid fa-address-card"></i> Owner Details</div>
+                <div class="contact-card">
+                    <div class="contact-item"><i class="fa-solid fa-user"></i><span><strong>Akash Amol Manchalwar</strong></span></div>
+                    <div class="contact-item"><i class="fa-solid fa-phone"></i><span>+91 9699962260</span></div>
+                    <div class="contact-item"><i class="fa-solid fa-envelope"></i><span>akashmanchalwar@12gmail.com</span></div>
+                    <div class="contact-item"><i class="fa-solid fa-location-dot"></i><span>Warora, Chandrapur, Maharashtra - 442907</span></div>
+                    <div class="contact-item"><i class="fa-brands fa-instagram"></i><span>@_07akashmanchalwar</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADMIN PANEL & LEDGER SECTION -->
+        <div id="adminSection" class="hidden">
+            <div class="card" style="border-top: 5px solid var(--accent-yellow);">
+                <div class="section-title"><i class="fa-solid fa-chart-pie"></i> Business Ledger & Summary</div>
+                
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="title">Total Maal (Weight)</div>
+                        <div class="value" id="ledgerTotalWeight">0 Grams</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="title">Total Deals</div>
+                        <div class="value" id="ledgerTotalDeals">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="title">Payment Diya (Paid)</div>
+                        <div class="value" id="ledgerPaidAmount" style="color: var(--success-green);">₹0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="title">Payment Pending</div>
+                        <div class="value" id="ledgerPendingAmount" style="color: var(--danger-red);">₹0</div>
+                    </div>
+                    <div class="stat-box" style="grid-column: span 2;">
+                        <div class="title">Total Courier Expenses</div>
+                        <div class="value" id="ledgerCourierTotal">₹0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-title"><i class="fa-solid fa-tasks"></i> All Customer Requests & Financials</div>
+                <div id="adminListingsContainer"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PRICE UPDATE MODAL -->
+    <div id="priceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="font-size:1rem; color:var(--emerald-green);"><i class="fa-solid fa-pen"></i> Update Expected Price</h3>
+                <i class="fa-solid fa-xmark" onclick="closePriceModal()" style="font-size:1.2rem; cursor:pointer;"></i>
+            </div>
+            <div class="form-group">
+                <label>New Price (₹)</label>
+                <input type="number" id="modalNewPrice" class="form-control" placeholder="Enter updated price">
+            </div>
+            <button class="btn-primary" onclick="saveUpdatedPrice()">Save Price</button>
+        </div>
+    </div>
+
+    <!-- ADMIN LEDGER EDIT MODAL -->
+    <div id="ledgerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="font-size:1rem; color:var(--emerald-green);"><i class="fa-solid fa-wallet"></i> Payment & Courier Manage</h3>
+                <i class="fa-solid fa-xmark" onclick="closeLedgerModal()" style="font-size:1.2rem; cursor:pointer;"></i>
+            </div>
+            
+            <div class="form-group">
+                <label>Agreed Price (₹)</label>
+                <input type="number" id="adminFinalPrice" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label>Payment Diya (Paid Amount ₹)</label>
+                <input type="number" id="adminPaidAmount" class="form-control">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Customer Courier (₹)</label>
+                    <input type="number" id="adminCustCourier" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Mera Courier (₹)</label>
+                    <input type="number" id="adminMyCourier" class="form-control">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Deal Status</label>
+                <select id="adminStatusSelect" class="form-control">
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Completed">Completed / Deal Done</option>
+                </select>
+            </div>
+
+            <button class="btn-primary" onclick="saveAdminLedger()">Ledger Update Karein</button>
+        </div>
+    </div>
+
+    <!-- CHAT MODAL -->
+    <div id="chatModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h3 id="chatModalTitle" style="font-size:0.95rem; color:var(--emerald-green);">Hair Deal Chat</h3>
+                    <span id="chatSubTitle" style="font-size:0.7rem; color:var(--text-muted);">Direct message</span>
+                </div>
+                <i class="fa-solid fa-xmark" onclick="closeChatModal()" style="font-size:1.2rem; cursor:pointer;"></i>
+            </div>
+            <div class="chat-body" id="chatMessages"></div>
+            <div class="chat-input-row">
+                <input type="text" id="chatInput" class="form-control" placeholder="Message likhein...">
+                <button class="btn-primary" style="width: auto; padding: 0 16px;" onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Nav Bar -->
+    <div class="bottom-nav">
+        <a href="tel:9699962260" class="nav-btn"><i class="fa-solid fa-phone"><span>Call</span></i></a>
+        <a href="https://wa.me/919699962260?text=Hello%20Akash%20ji,%20mujhe%20Goli%20Hair%20bechna%20hai" target="_blank" class="nav-btn"><i class="fa-brands fa-whatsapp" style="color: #25D366;"><span>WhatsApp</span></i></a>
+        <a href="https://instagram.com/_07akashmanchalwar" target="_blank" class="nav-btn"><i class="fa-brands fa-instagram" style="color: #E1306C;"><span>Instagram</span></i></a>
+    </div>
+
+    <!-- External JavaScript Link -->
+    <script src="script.js"></script>
+</body>
+</html>
